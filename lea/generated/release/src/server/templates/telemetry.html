@@ -1,0 +1,35 @@
+{{ define "content" }}
+<section>
+  <h2>Signal Review</h2>
+  <p>Overnight telemetry remained predictable across the corridor. Review notes below reflect the routine 05:30 to 06:30 pass used by contractors during maintenance rehearsal weeks.</p>
+  <ul>
+    {{ range .Telemetry }}
+    <li><strong>{{ .Name }}</strong>: {{ .Current }}, trend {{ .Direction }}. {{ .Note }}</li>
+    {{ end }}
+  </ul>
+</section>
+<section>
+  <h2>Operator Notes</h2>
+  <ul>
+    <li>East corridor pressure transducers reported clean parity after the second comparison sweep.</li>
+    <li>Two temporary packet bursts were traced to a scheduled field laptop sync at the ridge cabinet.</li>
+    <li>No manual acknowledgement was required for historian retry traffic during the last review cycle.</li>
+    <li>The standby dashboard in dispatch mirrored the same values with less than one second of drift.</li>
+  </ul>
+</section>
+<section>
+  <h2>Retention Windows</h2>
+  <ul>
+    {{ range .ArchiveChecks }}
+    <li><strong>{{ .Dataset }}</strong>: {{ .Window }}. Status: {{ .Status }}</li>
+    {{ end }}
+  </ul>
+</section>
+<section>
+  <h2>Shift Log Extract</h2>
+  <p>05:42 local: archive sweep started on the secondary retention pool.</p>
+  <p>05:57 local: relay lane checksum comparison completed with no mismatch above threshold.</p>
+  <p>06:11 local: contractor export request prepared for the morning audit handoff.</p>
+  <p>06:18 local: intake trendline variance returned to normal after the prefilter reset.</p>
+</section>
+{{ end }}

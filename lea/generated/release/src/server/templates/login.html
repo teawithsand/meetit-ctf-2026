@@ -1,0 +1,14 @@
+{{ define "content" }}
+<section>
+  <h2>Operator Sign-In</h2>
+  <p>Use the shared operator desk profile during maintenance rehearsals.</p>
+  {{ if .Flash }}<p>{{ .Flash }}</p>{{ end }}
+  <form method="post" action="/login">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username">
+    <label for="password">Passphrase</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+    <button type="submit">Open console</button>
+  </form>
+</section>
+{{ end }}

@@ -1,0 +1,32 @@
+{{ define "content" }}
+<section>
+  <h2>Open Operator Items</h2>
+  <p>The morning handover package below is intentionally broad and administrative. It reads like a normal operational note set rather than a condensed challenge page.</p>
+  <ul>
+    {{ range .HandoverEntries }}
+    <li><strong>{{ .Title }}</strong> - {{ .Owner }}, due {{ .Due }}. {{ .Summary }}</li>
+    {{ end }}
+  </ul>
+</section>
+<section>
+  <h2>Contractor Coordination</h2>
+  <ul>
+    {{ range .ContractorNotes }}
+    <li><strong>{{ .Title }}</strong>: {{ .Summary }} Channel: {{ .Channel }}</li>
+    {{ end }}
+  </ul>
+</section>
+<section>
+  <h2>Pending Follow-Up</h2>
+  <ul>
+    <li>Verify cabinet three desiccant replacement against the photo log before noon dispatch closes the ticket.</li>
+    <li>Reconcile the handwritten pump inspection worksheet with the digital archive import queue.</li>
+    <li>Confirm that the temporary integrator account remains limited to the published review bundle.</li>
+    <li>Prepare the afternoon call sheet for platform, field operations, and remote instrumentation support.</li>
+  </ul>
+</section>
+<section>
+  <h2>Supervisor Brief</h2>
+  <p>Contractor traffic was routine overnight, and no escalation path was opened outside the standard review channels. The next shift should treat remaining archive work as low priority unless checksum drift returns.</p>
+</section>
+{{ end }}

@@ -1,0 +1,7 @@
+{
+  "task_name": {{ task.name | to_json }},
+  "target_scope": {{ target_scope | to_json }},
+  "api_url": {{ ("https://" ~ task_ipv4_address ~ ":8443") | to_json }},
+  "download_url": {{ ("http://" ~ task_ipv4_address ~ ":80/dbclient") | to_json }},
+  "user": "guest"
+}

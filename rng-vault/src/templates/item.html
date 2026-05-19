@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4 p-lg-5">
+    <p class="text-uppercase text-body-secondary small fw-semibold mb-2">Stored item</p>
+    <h1 class="h3 mb-1">{{ entry['name'] }}</h1>
+    <p class="text-body-secondary mb-4">Saved {{ entry['created_at'] }}</p>
+    <div class="mb-3">
+      <label class="form-label">Contents</label>
+      <textarea class="form-control" rows="14" readonly>{{ plaintext }}</textarea>
+    </div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('vault') }}">Back to workspace</a>
+  </div>
+</div>
+{% endblock %}

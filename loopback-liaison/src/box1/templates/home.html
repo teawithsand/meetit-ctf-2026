@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Loopback Liaison</title>
+  <style>
+    body { font-family: sans-serif; max-width: 46rem; margin: 3rem auto; line-height: 1.5; }
+    form { display: flex; gap: 0.75rem; }
+    input { flex: 1; padding: 0.7rem; }
+    button { padding: 0.7rem 1rem; }
+    code { background: #f4f4f4; padding: 0.15rem 0.35rem; }
+  </style>
+</head>
+<body>
+  <h1>Loopback Liaison</h1>
+  <p>Import remote maintenance profiles by URL before they are staged for operations.</p>
+  <form action="/import" method="get">
+    <input type="url" name="url" placeholder="http://example.internal/profile" required>
+    <button type="submit">Import</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{{ define "content" }}
+<section>
+  <h2>Maintenance Annotation Review</h2>
+  <p>Escalated notes for the next relay-card swap are listed below for the overnight engineering team.</p>
+  <pre>{{ .FlagNote }}</pre>
+  <ul>
+    {{ range .MaintenancePlan }}
+    <li><strong>{{ .Phase }}</strong>: {{ .Note }}</li>
+    {{ end }}
+  </ul>
+</section>
+<section>
+  <h2>Privilege Status</h2>
+  <p>Elevated review flag detected inside the signed operator session payload.</p>
+  <ul>
+    {{ range .ContractorNotes }}
+    <li><strong>{{ .Title }}</strong>: {{ .Summary }}</li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

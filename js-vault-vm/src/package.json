@@ -1,0 +1,17 @@
+{
+  "name": "js-vault-vm",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:vm2": "node tools/compile-vm2.js",
+    "build:vm1": "node tools/compile-vm1.js",
+    "build:site": "vite build",
+    "obfuscate": "node tools/obfuscate.js",
+    "build": "npm run build:vm2 && npm run build:vm1 && npm run build:site && npm run obfuscate"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1",
+    "vite": "^5.4.19"
+  }
+}

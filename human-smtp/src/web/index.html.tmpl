@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>{{ .Title }}</h1>
+    <div class="body-copy">
+      <p>This is an SMTP server for humans.</p>
+      <p>We used to offer a browser send form, but bots kept abusing it. If you want to send mail now, use the good old way: speak SMTP yourself.</p>
+      <p>Before the server will talk SMTP, you must pass a human check. After that, STARTTLS is required before mail can be accepted.</p>
+      <p>No web composer. No API. No shortcuts. Bring a real mail client, or open a socket and do it properly.</p>
+    </div>
+    <a class="contact" href="{{ .MailtoHref }}">
+      <strong>Contact</strong>
+      <span>{{ .ContactAddress }}</span>
+      <span>{{ .MailtoHref }}</span>
+    </a>
+    <footer>Service notice: direct SMTP access only. Human verification required on connect.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+:root {
+  --paper: #fbf7ef;
+  --ink: #1c2733;
+  --muted: #6e7379;
+  --accent: #9d5c3d;
+  --accent-soft: #ead6c9;
+  --line: rgba(28, 39, 51, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Baskerville", "Georgia", serif;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(157, 92, 61, 0.14), transparent 22%),
+    linear-gradient(135deg, #f6efe2 0%, #fbf7ef 48%, #fffdf9 100%);
+}
+
+main {
+  width: min(880px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.journal-card {
+  padding: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: rgba(255, 253, 249, 0.92);
+  box-shadow: 0 30px 60px rgba(28, 39, 51, 0.08);
+}
+
+.journal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 2.4rem;
+}
+
+.journal-nav a {
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.journal-label,
+.journal-date {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0.8rem 0 0.6rem;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.journal-divider {
+  border: 0;
+  height: 1px;
+  margin: 1.6rem 0;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.journal-copy,
+.archive-intro,
+.archive-list {
+  color: var(--ink);
+  font-size: 1.06rem;
+  line-height: 1.9;
+}
+
+.archive-list {
+  margin: 1.3rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.archive-list li + li {
+  margin-top: 0.8rem;
+}
+
+.archive-callout {
+  margin-top: 1.75rem;
+  padding: 1rem 1.2rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 640px) {
+  .journal-card {
+    padding: 1.5rem;
+  }
+}

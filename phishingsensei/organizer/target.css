@@ -1,0 +1,53 @@
+:root {
+    --bg: hsl(222 30% 10%);
+    --surface: hsl(223 24% 14%);
+    --text: hsl(220 24% 95%);
+    --muted: hsl(220 16% 72%);
+    --panel-shadow: 0 20px 40px hsl(223 45% 4% / 0.34);
+    --radius: 24px;
+    --shell: 980px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at top, hsl(198 80% 62% / 0.14), transparent 34%), var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+main {
+    max-width: var(--shell);
+    margin: 0 auto;
+    padding: 88px 28px 64px;
+}
+.intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.intro h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.04em;
+}
+.intro p {
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+.gallery {
+    display: flex;
+    gap: 24px;
+}
+.panel {
+    flex: 1;
+    min-height: 420px;
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--panel-shadow);
+}
+.gradient-1 {
+    background-image: linear-gradient(145deg, hsl(26 97% 67%) 0%, hsl(9 86% 60%) 54%, hsl(336 74% 54%) 100%);
+}
+.gradient-2 {
+    background-image: linear-gradient(160deg, hsl(196 92% 68%) 0%, hsl(224 78% 59%) 52%, hsl(258 66% 55%) 100%);
+}

@@ -1,0 +1,33 @@
+.app-body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 100%);
+}
+
+.navbar-brand {
+  letter-spacing: -0.02em;
+}
+
+.card,
+.navbar,
+.alert {
+  border-radius: 1.25rem !important;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+textarea[readonly],
+input[readonly] {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.list-group-item {
+  background: transparent;
+}
+  .files-table-wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

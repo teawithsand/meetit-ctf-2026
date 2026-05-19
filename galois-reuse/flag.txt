@@ -1,0 +1,1 @@
+FLAG{gcm_nonce_reuse_breaks_both_sides}

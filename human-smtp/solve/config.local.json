@@ -1,0 +1,7 @@
+{
+  "task_name": "human-smtp",
+  "target_scope": "local",
+  "http_url": "http://127.0.0.1:28080/",
+  "smtp_host": "127.0.0.1",
+  "smtp_port": 25250
+}

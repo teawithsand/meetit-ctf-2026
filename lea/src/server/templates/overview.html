@@ -1,0 +1,19 @@
+{{ define "content" }}
+<section>
+  <h2>Operations Overview</h2>
+  <ul>
+    {{ range .Alerts }}
+    <li><strong>{{ .Name }}</strong> ({{ .Severity }}): {{ .Status }}</li>
+    {{ end }}
+  </ul>
+</section>
+<section>
+  <h2>Upcoming Maintenance Windows</h2>
+  <ul>
+    {{ range .MaintenanceWindows }}
+    <li><strong>{{ .System }}</strong>: {{ .Start }}. {{ .Impact }}</li>
+    {{ end }}
+  </ul>
+  <p><a href="/admin">Open maintenance digest</a></p>
+</section>
+{{ end }}

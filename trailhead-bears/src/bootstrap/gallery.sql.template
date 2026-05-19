@@ -1,0 +1,37 @@
+CREATE TABLE IF NOT EXISTS photos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(120) NOT NULL UNIQUE,
+  title VARCHAR(160) NOT NULL,
+  summary TEXT NOT NULL,
+  location_label VARCHAR(160) NOT NULL,
+  photographer VARCHAR(120) NOT NULL,
+  thumb_name VARCHAR(120) NOT NULL,
+  original_name VARCHAR(120) NOT NULL,
+  published_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS draft_revisions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  photo_id INT NOT NULL,
+  headline VARCHAR(180) NOT NULL,
+  body_html LONGTEXT NOT NULL,
+  is_published TINYINT(1) NOT NULL DEFAULT 0,
+  updated_at DATETIME NOT NULL,
+  CONSTRAINT fk_draft_revisions_photo
+    FOREIGN KEY (photo_id) REFERENCES photos(id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+DELETE FROM draft_revisions;
+DELETE FROM photos;
+
+INSERT INTO photos (id, slug, title, summary, location_label, photographer, thumb_name, original_name, published_at) VALUES
+  (1, 'salt-stairs-at-dawn', 'Salt Stairs At Dawn', 'A pale stairway climbing out of the flats before the sun breaks cleanly over the horizon.', 'San Felipe salt terraces', 'Mira Solano', 'salt-stairs-thumb.svg', 'salt-stairs-original.svg', '2026-03-02 08:10:00'),
+  (2, 'tram-window-studies', 'Tram Window Studies', 'Reflections and passing signage pressed into a moving sheet of morning glass.', 'Riverside loop, line 4', 'Mira Solano', 'tram-window-thumb.svg', 'tram-window-original.svg', '2026-03-16 09:20:00'),
+  (3, 'rain-market-signals', 'Rain Market Signals', 'Hanging awnings and quiet storefront lights after the crowds have already gone home.', 'Old market arcade', 'Mira Solano', 'rain-market-thumb.svg', 'rain-market-original.svg', '2026-03-28 18:40:00');
+
+INSERT INTO draft_revisions (photo_id, headline, body_html, is_published, updated_at) VALUES
+  (1, 'Wind arrives before the light settles.', '<p>The staircase was still holding last night\'s cool air when the first orange band reached the salt pans.</p><p>I wanted the frame to stay patient and still, with the geometry doing most of the talking.</p>', 1, '2026-03-01 17:12:00'),
+  (2, 'A city route cut into narrow reflections.', '<p>The strongest frames came between stations, when the window caught both the platform lights and the street outside.</p><p>Keeping the caption restrained felt right. The picture already knows how quickly the scene moved.</p>', 1, '2026-03-15 12:04:00'),
+  (3, 'The signs were brighter after the rain thinned out.', '<p>Every awning reflected a different color back onto the pavement, and the market finally slowed down enough to hold a full composition.</p><p>The final edit keeps the saturated reds, but the darker shop fronts are where the image actually breathes.</p>', 1, '2026-03-27 21:22:00'),
+  (2, 'Second pass for the tram sequence release.', '<p>Draft note for the archive export: keep the internal approval marker in the closing line until the caption pass is signed off.</p><p>Approval marker: __FLAG__</p><p>Once the caption is final, replace the marker with the shorter station note and publish the revision.</p>', 0, '2026-03-18 08:48:00');

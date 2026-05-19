@@ -1,0 +1,32 @@
+{{ define "base" }}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+</head>
+<body>
+    <header>
+      <p>Regional Operations Console</p>
+      <nav>
+        <a href="/">Home</a>
+        {{ if .Session }}
+        <a href="/logout">Sign out</a>
+        {{ else }}
+        <a href="/login">Sign in</a>
+        {{ end }}
+        <a href="/overview">Overview</a>
+        <a href="/telemetry">Telemetry</a>
+        <a href="/handover">Handover</a>
+      </nav>
+    </header>
+    {{ if .Session }}
+    <p>Signed in as {{ .Session.User }} at {{ .Session.Site }}{{ if .Session.IsAdmin }} with maintenance annotations enabled{{ end }}.</p>
+    {{ else }}
+    <p>Operational summaries, maintenance handoff notes, archive checks, and corridor telemetry visibility for distributed utility assets.</p>
+    {{ end }}
+    <main>
+      {{ template "content" . }}
+    </main>
+</body>
+</html>{{ end }}

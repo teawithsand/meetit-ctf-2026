@@ -1,0 +1,21 @@
+{{ define "content" }}
+<section>
+  <h2>Shift Summary</h2>
+  <p>Regional balancing nodes remained inside tolerance through the 06:00 review window.</p>
+  <ul>
+    {{ range .MaintenancePlan }}
+    <li><strong>{{ .Phase }}</strong>: {{ .Note }}</li>
+    {{ end }}
+  </ul>
+  <p>Operators should use the default shared desk credentials during scheduled maintenance reviews.</p>
+  <p>Default credentials: <strong>{{ .PublicUsername }}</strong> / <strong>{{ .PublicPassword }}</strong></p>
+</section>
+<section>
+  <h2>Status</h2>
+  <ul>
+    {{ range .SummaryStats }}
+    <li><strong>{{ .Label }}</strong>: {{ .Value }}. {{ .Note }}</li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

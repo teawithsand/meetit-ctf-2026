@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="vault-stage" content="/vault.stage1" />
+    <title>Archive Sentinel</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero-panel">
+        <p class="eyebrow">Offline Recovery Console</p>
+        <h1>Archive Sentinel</h1>
+        <p class="lead">Protected vault recovery for sealed exports and controlled archive restoration.</p>
+        <div class="status-row">
+          <span class="pill">Static runtime</span>
+          <span class="pill">VM-sealed archive</span>
+        </div>
+      </section>
+      <section class="vault-panel">
+        <div class="panel-head">
+          <div>
+            <p class="section-label">Secure archive</p>
+            <h2>Recovery Password</h2>
+          </div>
+          <span id="runtimeState" class="runtime-state">Locked</span>
+        </div>
+        <form id="unlockForm" class="unlock-form">
+          <label for="password">Enter recovery password</label>
+          <input id="password" name="password" type="password" autocomplete="off" required />
+          <button type="submit">Unlock archive</button>
+        </form>
+        <div class="result-grid">
+          <section>
+            <p class="section-label">Vault response</p>
+            <pre id="message" class="response-box">Awaiting password check.</pre>
+          </section>
+          <section>
+            <p class="section-label">Decoded payload</p>
+            <pre id="flagOutput" class="response-box dimmed">No archive content decoded.</pre>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

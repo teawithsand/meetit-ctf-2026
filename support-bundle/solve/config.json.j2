@@ -1,0 +1,5 @@
+{
+  "task_name": {{ task.name | to_json }},
+  "target_scope": {{ target_scope | to_json }},
+  "base_url": {{ ("http://" ~ task_ipv4_address ~ ":" ~ (task.container_port | string)) | to_json }}
+}

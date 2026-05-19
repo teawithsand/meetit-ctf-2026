@@ -1,0 +1,3 @@
+src/client/target
+src/server/dbclient
+src/server/go.sum

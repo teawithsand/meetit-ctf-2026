@@ -1,0 +1,159 @@
+:root {
+  --mint: #dff4e8;
+  --mint-strong: #2d7f5e;
+  --graphite: #172128;
+  --graphite-soft: #33414b;
+  --surface: rgba(244, 250, 246, 0.9);
+  --line: rgba(23, 33, 40, 0.12);
+  --glow: 0 0 0 1px rgba(45, 127, 94, 0.08), 0 26px 60px rgba(23, 33, 40, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Lucida Console", "Courier New", monospace;
+  color: var(--graphite);
+  background:
+    linear-gradient(180deg, rgba(45, 127, 94, 0.12), transparent 30%),
+    linear-gradient(135deg, #edf6f0 0%, #f7faf8 45%, #dceae2 100%);
+}
+
+main {
+  width: min(1040px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.console-shell {
+  display: grid;
+  gap: 1.4rem;
+  padding: 2rem;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--glow);
+}
+
+.console-header {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.console-label,
+.panel-label,
+.result-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--graphite-soft);
+}
+
+h1 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  line-height: 0.98;
+}
+
+.console-summary {
+  margin: 0;
+  color: var(--graphite-soft);
+  line-height: 1.7;
+}
+
+.status-chip {
+  justify-self: end;
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  background: var(--mint);
+  color: var(--mint-strong);
+  font-size: 0.85rem;
+}
+
+.console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 1.2rem;
+}
+
+.input-panel,
+.result-panel {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(23, 33, 40, 0.16);
+  background: #fbfdfb;
+  font: inherit;
+}
+
+.actions {
+  margin-top: 1rem;
+}
+
+button {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--mint-strong), #46a078);
+  color: #f4f9f5;
+  font: inherit;
+  cursor: pointer;
+}
+
+pre {
+  margin: 1rem 0 0;
+  min-height: 12rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: #1b252d;
+  color: #d4f9de;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.console-footer {
+  color: var(--graphite-soft);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .console-shell {
+    padding: 1.4rem;
+  }
+
+  .status-chip {
+    justify-self: start;
+  }
+
+  .console-grid,
+  .input-grid {
+    grid-template-columns: 1fr;
+  }
+}

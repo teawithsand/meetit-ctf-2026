@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Digest Console</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-target-digest="{{ .TargetDigest }}">
+  <main class="shell">
+    <section class="panel hero">
+      <div>
+        <p class="eyebrow">Verification Console</p>
+        <h1>Token Digest Console</h1>
+        <p class="summary">Submit a 16-byte token as hex, compare it against the configured target digest, and inspect the public client reference used by the verifier.</p>
+      </div>
+      <a class="source-link" href="{{ .SourcePath }}">Open client reference</a>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <p class="label">Configured target digest</p>
+        <code id="targetDigest" class="target">{{ .TargetDigest }}</code>
+        <p class="hint">The verifier accepts exactly 32 hex characters and reduces them to a 16-byte message before hashing.</p>
+      </article>
+
+      <article class="panel">
+        <form id="verifyForm" novalidate>
+          <label for="message" class="label">Candidate token</label>
+          <input id="message" name="message" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="00112233445566778899aabbccddeeff" maxlength="32" required>
+          <div class="preview-row">
+            <span class="label">Local preview</span>
+            <code id="previewDigest">waiting for 32 hex characters</code>
+          </div>
+          <button type="submit">Verify token</button>
+        </form>
+      </article>
+
+      <article class="panel response-panel">
+        <p class="label">Verifier response</p>
+        <pre id="responseBox">No request submitted yet.</pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/loophash.js"></script>
+  <script>
+    const form = document.getElementById('verifyForm');
+    const messageInput = document.getElementById('message');
+    const previewDigest = document.getElementById('previewDigest');
+    const responseBox = document.getElementById('responseBox');
+
+    function normalizeHex(value) {
+      return value.trim().toLowerCase();
+    }
+
+    function updatePreview() {
+      const candidate = normalizeHex(messageInput.value);
+      if (!/^[0-9a-f]{32}$/.test(candidate)) {
+        previewDigest.textContent = 'waiting for 32 hex characters';
+        return;
+      }
+      try {
+        previewDigest.textContent = window.loopHashHex(candidate);
+      } catch (error) {
+        previewDigest.textContent = error.message;
+      }
+    }
+
+    messageInput.addEventListener('input', updatePreview);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const message = normalizeHex(messageInput.value);
+      responseBox.textContent = 'Submitting...';
+      const response = await fetch('/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message })
+      });
+      const payload = await response.json();
+      responseBox.textContent = JSON.stringify(payload, null, 2);
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>

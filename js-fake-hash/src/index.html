@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault Pro</title>
+  <link rel="stylesheet" href="/console.css">
+</head>
+<body>
+  <main>
+    <section class="console-shell">
+      <header class="console-header">
+        <div>
+          <p class="console-label">Verification console</p>
+          <h1>SECUREVAULT PRO</h1>
+          <p class="console-summary">Hash verification system for four-channel uint16 submissions.</p>
+        </div>
+        <div class="status-chip">Runtime target loaded</div>
+      </header>
+      <form id="vaultForm" class="console-grid">
+        <section class="input-panel">
+          <p class="panel-label">Input registers</p>
+          <div class="input-grid">
+            <label>Input A
+              <input id="input0" name="input0" type="number" min="0" max="65535" required>
+            </label>
+            <label>Input B
+              <input id="input1" name="input1" type="number" min="0" max="65535" required>
+            </label>
+            <label>Input C
+              <input id="input2" name="input2" type="number" min="0" max="65535" required>
+            </label>
+            <label>Input D
+              <input id="input3" name="input3" type="number" min="0" max="65535" required>
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit">Verify</button>
+          </div>
+        </section>
+        <section class="result-panel">
+          <p class="result-label">Response buffer</p>
+          <pre id="result"></pre>
+        </section>
+      </form>
+      <footer class="console-footer">All inputs are reduced to uint16 before hashing.</footer>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('vaultForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = {
+        input0: Number(document.getElementById('input0').value),
+        input1: Number(document.getElementById('input1').value),
+        input2: Number(document.getElementById('input2').value),
+        input3: Number(document.getElementById('input3').value)
+      };
+
+      result.textContent = 'Verifying...';
+
+      const response = await fetch('/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      result.textContent = data.success ? `FLAG: ${data.flag}` : data.message;
+    });
+  </script>
+</body>
+</html>

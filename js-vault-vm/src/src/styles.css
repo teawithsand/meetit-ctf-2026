@@ -1,0 +1,196 @@
+:root {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: #f4efe6;
+  background:
+    radial-gradient(circle at top left, rgba(224, 160, 84, 0.28), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(50, 92, 102, 0.45), transparent 30%),
+    linear-gradient(140deg, #101316 0%, #171d21 44%, #231a15 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f4efe6;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+  pointer-events: none;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, calc(100vw - 32px));
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.hero-panel,
+.vault-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 13, 15, 0.72);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+
+.hero-panel {
+  padding: 40px;
+}
+
+.vault-panel {
+  padding: 32px;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f0b15b;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
+}
+
+h1 {
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  line-height: 0.98;
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(244, 239, 230, 0.82);
+}
+
+.status-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.pill,
+.runtime-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.runtime-state {
+  color: #f0b15b;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.unlock-form {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  font-size: 0.95rem;
+  color: rgba(244, 239, 230, 0.82);
+}
+
+input,
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+}
+
+input {
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+button {
+  margin-top: 6px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #f0b15b 0%, #d46b3c 100%);
+  color: #0f1214;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.result-grid {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.response-box {
+  min-height: 96px;
+  margin: 10px 0 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #f7f2ea;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.dimmed {
+  color: rgba(244, 239, 230, 0.55);
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+    width: min(720px, calc(100vw - 24px));
+    padding: 24px 0;
+  }
+
+  .hero-panel,
+  .vault-panel {
+    padding: 24px;
+  }
+
+  .panel-head {
+    flex-direction: column;
+  }
+}

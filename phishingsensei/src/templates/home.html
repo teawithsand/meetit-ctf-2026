@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rendering Review</title>
+</head>
+<body>
+  <main>
+    <h1>Rendering Review</h1>
+    <p>Download the starter document and the reference image, then submit a full HTML document for browser-rendered review at {{ viewport_width }}x{{ viewport_height }}.</p>
+    <p>
+      <a href="/artifacts/base.html?download=1">Download base.html</a>
+      |
+      <a href="/artifacts/target.png?download=1">Download target.png</a>
+      |
+      <a href="/artifacts/verifier-image.tar.gz?download=1">Download verifier-image.tar.gz</a>
+    </p>
+    <p><img src="/artifacts/target.png" alt="Reference preview" style="max-width: 100%; height: auto;"></p>
+
+    <h2>Submit HTML</h2>
+    <p>The review passes when the rendered output reaches an MSE at or below {{ threshold }}.</p>
+    <form id="submission-form">
+      <p>
+        <label for="html-input">HTML text</label><br>
+        <textarea id="html-input" name="html" spellcheck="false" rows="20" cols="100" placeholder=""></textarea>
+      </p>
+      <p><button type="submit">Run review</button></p>
+    </form>
+    <pre id="result-output">Awaiting submission.</pre>
+  </main>
+
+  <script>
+    const form = document.getElementById('submission-form');
+    const output = document.getElementById('result-output');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      output.textContent = 'Rendering review frame...';
+      const formData = new FormData(form);
+      const response = await fetch('/api/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const payload = await response.json();
+      output.textContent = JSON.stringify(payload, null, 2);
+    });
+  </script>
+</body>
+</html>

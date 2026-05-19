@@ -1,0 +1,6 @@
+{
+  "task_name": {{ task.name | to_json }},
+  "target_scope": {{ target_scope | to_json }},
+  "host": {{ task_ipv4_address | to_json }},
+  "port": {{ task.container_port | to_json }}
+}

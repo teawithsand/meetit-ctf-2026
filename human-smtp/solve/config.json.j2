@@ -1,0 +1,7 @@
+{
+  "task_name": {{ task.name | to_json }},
+  "target_scope": {{ target_scope | to_json }},
+  "http_url": {{ ("http://" ~ task_ipv4_address ~ ":80/") | to_json }},
+  "smtp_host": {{ task_ipv4_address | to_json }},
+  "smtp_port": 2525
+}
